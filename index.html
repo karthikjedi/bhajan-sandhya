@@ -12,14 +12,14 @@
 /* Layout: a hymn booklet in one column. The emblem and a program of links come first, then every item's words in the
    order of the evening; a slim bar stays on top while reading. Colors are the printed program's: maroon item names,
    green names of people, nothing black. */
-:root { --paper: #ffffff; --item: #7c2410; --person: #18704a; --soft: #a3604f; --rule: #dcc5bd; --dots: #b99184; --wash: #f8eeea; --ink-filter: none; --mode: light;
+:root { --paper: #ffffff; --item: #7c2410; --person: #18704a; --soft: #a3604f; --rule: #dcc5bd; --dots: #b99184; --wash: #f8eeea; --code: #ffffff; --ink-filter: none; --mode: light;
   --serif: "Gentium Book Plus", "Gentium Plus", Georgia, "Times New Roman", serif;
   --bar-h: 46px; --col: 680px; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #1a1210; --item: #f0b09a; --person: #8ed3ae; --soft: #cf9a8a; --rule: #4b3630; --dots: #7a574c; --wash: #2b1d19; --ink-filter: invert(1) hue-rotate(180deg); --mode: dark; color-scheme: dark; } }
-:root[data-theme="dark"] { --paper: #1a1210; --item: #f0b09a; --person: #8ed3ae; --soft: #cf9a8a; --rule: #4b3630; --dots: #7a574c; --wash: #2b1d19; --ink-filter: invert(1) hue-rotate(180deg); --mode: dark; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #1a1210; --item: #f0b09a; --person: #8ed3ae; --soft: #cf9a8a; --rule: #4b3630; --dots: #7a574c; --wash: #2b1d19; --code: #ffffff; --ink-filter: invert(1) hue-rotate(180deg); --mode: dark; color-scheme: dark; } }
+:root[data-theme="dark"] { --paper: #1a1210; --item: #f0b09a; --person: #8ed3ae; --soft: #cf9a8a; --rule: #4b3630; --dots: #7a574c; --wash: #2b1d19; --code: #ffffff; --ink-filter: invert(1) hue-rotate(180deg); --mode: dark; color-scheme: dark; }
 /* the page's own switch ("Dark page") wins over both */
-:root[data-lights="off"] { --paper: #1a1210; --item: #f0b09a; --person: #8ed3ae; --soft: #cf9a8a; --rule: #4b3630; --dots: #7a574c; --wash: #2b1d19; --ink-filter: invert(1) hue-rotate(180deg); --mode: dark; color-scheme: dark; }
-:root[data-lights="on"] { --paper: #ffffff; --item: #7c2410; --person: #18704a; --soft: #a3604f; --rule: #dcc5bd; --dots: #b99184; --wash: #f8eeea; --ink-filter: none; --mode: light; color-scheme: light; }
+:root[data-lights="off"] { --paper: #1a1210; --item: #f0b09a; --person: #8ed3ae; --soft: #cf9a8a; --rule: #4b3630; --dots: #7a574c; --wash: #2b1d19; --code: #ffffff; --ink-filter: invert(1) hue-rotate(180deg); --mode: dark; color-scheme: dark; }
+:root[data-lights="on"] { --paper: #ffffff; --item: #7c2410; --person: #18704a; --soft: #a3604f; --rule: #dcc5bd; --dots: #b99184; --wash: #f8eeea; --code: #ffffff; --ink-filter: none; --mode: light; color-scheme: light; }
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { background: var(--paper); color: var(--item); font-family: var(--serif); font-size: 17px; line-height: 1.45;
@@ -104,17 +104,24 @@ h1 { margin: 9px 0 0; font-size: 30px; line-height: 1.15; font-weight: 400; lett
 .photo { position: absolute; display: block; height: auto; max-width: none; }
 
 .closing { margin-top: 56px; text-align: center; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--bar-h) + 8px); }
-.closing > .col { border-top: 1px solid var(--rule); padding-top: 40px; }
-.closing .om { display: block; height: 132px; width: auto; margin: 0 auto; }
-.closing .label { margin: 34px 0 0; }
-.closing .orn { margin-top: 22px; }
+.closing + .closing { margin-top: 44px; }
+.closing > .col { border-top: 1px solid var(--rule); padding-top: 34px; }
+.closing .om { display: block; height: 84px; width: auto; margin: 0 auto; }
 .closing p { margin: 0; }
-.cwho { margin-top: 10px; font-size: 24px; line-height: 1.25; }
+.cphoto { display: block; width: min(300px, 80%); height: auto; margin: 24px auto 0; }
+.cwide { display: block; width: 100%; height: auto; }
+.closing .label { margin: 28px 0 0; }
+.clead { padding-top: 22px; font-size: 17px; line-height: 1.35; font-style: italic; text-wrap: balance; }
+.cwho { margin-top: 4px; font-size: 24px; line-height: 1.25; }
 .cname { color: var(--person); }
-.crole { font-size: 17px; font-style: italic; }
 .cline { margin-top: 2px; font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
 .cline a { display: inline-block; padding: 7px 10px; border-radius: 8px; text-decoration: underline; text-decoration-color: var(--dots); text-underline-offset: 4px; }
 .cwhat { margin-top: 10px; font-size: 20px; line-height: 1.3; }
+.cwhat + .clead { padding-top: 16px; }
+.czq { padding-top: 6px; line-height: 0; }
+.czq a { display: inline-block; padding: 10px; background: var(--code); border-radius: 6px; }     /* white around the code on the dark page too */
+.czq img { display: block; width: 210px; height: auto; }
+.czq + .cline { margin-top: 4px; }
 .cline a:active { background: var(--wash); }
 @media (hover: hover) { .cline a:hover { background: var(--wash); } }
 
@@ -315,15 +322,20 @@ h1 { margin: 9px 0 0; font-size: 30px; line-height: 1.15; font-weight: 400; lett
 </div></section>
 </main>
 
-<section class="closing g" id="contact" data-title="Contact and donations" aria-label="Contact and donations"><div class="col">
+<section class="closing g" id="contact" data-title="Contact" aria-label="Contact"><div class="col">
 <img class="om" src="w/emblem.webp" width="300" height="492" alt="Om emblem" loading="lazy" decoding="async">
-<svg class="orn" width="132" height="7" viewBox="0 0 132 7" aria-hidden="true"><path d="M0 3.5h56M76 3.5h56" stroke="currentColor" stroke-width="0.7" fill="none"/><path d="M66 .4l3.1 3.1L66 6.6l-3.1-3.1z" fill="currentColor"/></svg>
-<h2 class="label">Contact</h2>
-<p class="cwho"><span class="cname">Brunda ji</span><span class="crole">, Coordinator</span></p>
+<img class="cphoto" src="w/closing-host.webp" width="1000" height="1534" alt="Gurudev" loading="lazy" decoding="async">
+<p class="clead">To host Bhajan Sandhya and Guru Paduka Puja, contact</p>
+<p class="cwho"><span class="cname">Brunda ji Kamath</span></p>
 <p class="cline"><a href="tel:+18479422107">847-942-2107</a></p>
 <p class="cline"><a href="mailto:brundakamath@hotmail.com">brundakamath@hotmail.com</a></p>
+</div></section>
+<section class="closing g" id="donate" data-title="Donate" aria-label="Donate"><div class="col">
+<img class="cwide" src="w/closing-donate.webp" width="790" height="485" alt="Radha Krishna" loading="lazy" decoding="async">
 <h2 class="label">Donate</h2>
 <p class="cwhat">Chinmaya Mission Yamunotri</p>
+<p class="clead">Pay by Zelle</p>
+<p class="czq"><a href="https://enroll.zellepay.com/qr-codes/?data=eyJuYW1lIjoiQ0hJTk1BWUEgTUlTU0lPTiBDSElDQUdPIiwidG9rZW4iOiJ6LmNoaW5tYXlhLnlhbXVub3RyaUBnbWFpbC5jb20iLCJhY3Rpb24iOiJwYXltZW50In0=" target="_blank" rel="noopener"><img src="w/closing-zelle.webp" width="570" height="570" alt="QR code: Pay by Zelle" loading="lazy" decoding="async"></a></p>
 <p class="cline"><a href="https://www.chinmaya-yamunotri.com/donate?hsLang=en" target="_blank" rel="noopener">www.chinmaya-yamunotri.com/donate</a></p>
 </div></section>
 
@@ -384,6 +396,8 @@ h1 { margin: 9px 0 0; font-size: 30px; line-height: 1.15; font-weight: 400; lett
     var line = bar.getBoundingClientRect().height + 14, cur = null;
     bar.classList.toggle("on", words.getBoundingClientRect().top < line);
     for (var i = 0; i < marks.length; i++) { if (marks[i].getBoundingClientRect().top <= line) { cur = marks[i]; } else { break; } }
+    /* at the very end of the page the last part is on screen, though it may be too short to reach the bar */
+    if (marks.length && window.innerHeight + window.pageYOffset >= root.scrollHeight - 2 && bar.classList.contains("on")) { cur = marks[marks.length - 1]; }
     var t = cur ? cur.getAttribute("data-title") : "";
     if (now.textContent !== t) { now.textContent = t; }
   }
